@@ -1,163 +1,368 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TimBoCo / Tim Boisvert</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tim Boisvert</title>
+<meta name="claude:search" content="Draft personal homepage for Tim Boisvert, a Chicago founder, executive, creator, investor and producer. One page with a two-panel purple and teal hero, a dated Now section, selected work split into Companies and Productions, a short bio for each side, and identity links. Editorial poster-style typography; a personal site or portfolio hub.">
+<meta name="description" content="Tim Boisvert is a Chicago-based software engineering leader and film and live-entertainment producer. Co-founder and CEO of CocoScout, co-owner of Stars &amp; Garters Theater.">
+<link rel="canonical" href="https://www.timboisvert.com/">
+<link rel="me" href="https://www.imdb.com/name/nm1664074/">
+<link rel="me" href="https://www.instagram.com/timboisvert/">
+<link rel="me" href="https://www.linkedin.com/in/timboisvert">
+
+<!-- Person structured data: sameAs ties the engineering and film profiles to one person. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Tim Boisvert",
+  "url": "https://www.timboisvert.com/",
+  "description": "Tim Boisvert is a Chicago-based software engineering leader and film and live-entertainment producer. Co-founder and CEO of CocoScout.",
+  "jobTitle": ["Software Engineering Leader", "Film and Live Entertainment Producer"],
+  "email": "mailto:boisvert@gmail.com",
+  "homeLocation": { "@type": "Place", "name": "Chicago, IL" },
+  "sameAs": [
+    "https://www.imdb.com/name/nm1664074/",
+    "https://www.instagram.com/timboisvert/",
+    "https://www.cocoscout.com/",
+    "https://www.linkedin.com/in/timboisvert",
+    "https://www.starsandgarterstheater.com/",
+    "https://www.cocorunseverything.com/",
+    "https://www.reelcapitalentertainment.com/",
+    "http://www.asheavenue.com/"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Layout idea: one person, two sides. Purple (suit) holds Companies on the left,
+     teal (sweatshirt) holds Productions on the right, and the name spans both. */
+  --ink: #17131c;
+  --paper: #f2f0f4;
+  --muted: #6a6372;
+  --line: #d6d1db;
+  --purple: #56267f;   /* suit photo backdrop: executive, investor, producer */
+  --teal: #0c7a76;     /* sweatshirt photo backdrop: founder, creator */
+  --salmon: #e9917c;   /* the sweatshirt itself, used sparingly */
+  --display: "Gabarito", "Trebuchet MS", Arial, sans-serif;
+  --body: "Newsreader", Georgia, "Times New Roman", serif;
+  --ds: 0.8;       /* display size multiplier */
+  --stretch: 100%;
+  --h1-w: 6.35;     /* width of the name in em, so it always spans the page */
+  --h1-lh: 0.95; --h1-pull: -0.19em; --track: 0.08em;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--salmon); outline-offset: 3px; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.label {
+  font-family: var(--display); font-stretch: var(--stretch);
+  font-weight: 700;
+  font-size: calc(0.95rem * var(--ds));
+  letter-spacing: var(--track);
+  text-transform: uppercase;
+}
+
+/* Header */
+.top {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 8px 24px; padding: 22px 0;
+}
+.top .label { font-weight: 900; text-decoration: none; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.top nav a { text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+/* Hero */
+.hero { padding-bottom: 56px; }
+.hero h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-stretch: var(--stretch);
+  font-size: min(calc((100vw - 48px) / var(--h1-w)), calc(1072px / var(--h1-w)));
+  line-height: var(--h1-lh);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  position: relative; z-index: 2;
+  margin-bottom: var(--h1-pull);
+  pointer-events: none;
+}
+.hero h1 .a { color: var(--purple); }
+.hero h1 .b { color: var(--teal); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; }
+.side {
+  position: relative; overflow: hidden;
+  aspect-ratio: 4 / 5; max-height: 600px; width: 100%;
+  color: #fff;
+}
+.side.suit { background: var(--purple); }
+.side.sweat { background: var(--teal); }
+.side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.side figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 48px 20px 18px;
+  background: linear-gradient(to top, rgba(23,19,28,0.6), rgba(23,19,28,0));
+}
+.side figcaption .label { display: block; font-size: clamp(0.85rem, 1.6vw, 1.1rem); }
+figure { margin: 0; }
+
+.thesis {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  margin-top: 28px;
+}
+.thesis .roles {
+  font-family: var(--display); font-stretch: var(--stretch); font-weight: 700; text-transform: uppercase;
+  font-size: calc(clamp(1.6rem, 3.4vw, 2.6rem) * var(--ds)); line-height: 1.02;
+  padding-right: 24px; text-wrap: balance;
+}
+.thesis .say { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.4; max-width: 30em; padding-left: 20px; text-wrap: balance; }
+
+/* Sections */
+section { padding: 56px 0; border-top: 2px solid var(--ink); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 28px; }
+.sec-head h2 {
+  font-family: var(--display); font-stretch: var(--stretch); font-weight: 900; text-transform: uppercase;
+  font-size: calc(clamp(2.4rem, 6vw, 4rem) * var(--ds)); line-height: 0.9;
+}
+.sec-head .label { color: var(--muted); }
+
+/* Now */
+.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.now li { border-top: 6px solid var(--ink); padding-top: 12px; }
+.now li:nth-child(1) { border-color: var(--teal); }
+.now li:nth-child(2), .now li:nth-child(3) { border-color: var(--purple); }
+.now .label { display: block; color: var(--muted); margin-bottom: 4px; }
+.now strong { font-family: var(--display); font-stretch: var(--stretch); font-weight: 700; font-size: calc(1.7rem * var(--ds)); line-height: 1.05; text-transform: uppercase; display: block; }
+
+.now .tag { color: var(--muted); font-size: 1.05rem; line-height: 1.35; margin-top: 6px; max-width: 22em; }
+
+/* Work */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.col h3 {
+  font-family: var(--display); font-stretch: var(--stretch); font-weight: 900; text-transform: uppercase;
+  font-size: calc(1.6rem * var(--ds)); letter-spacing: 0.04em; color: #fff; padding: 8px 14px;
+}
+.col.co h3 { background: var(--purple); }
+.col.pr h3 { background: var(--teal); }
+.credits li {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px;
+  align-items: baseline; padding: 13px 14px; border-bottom: 1px solid var(--line);
+}
+.credits .what { font-family: var(--display); font-stretch: var(--stretch); font-weight: 700; font-size: calc(1.5rem * var(--ds)); line-height: 1.1; text-transform: uppercase; }
+.credits .what small { font-family: var(--body); font-weight: 400; font-size: 1rem; text-transform: none; color: var(--muted); }
+.credits .role { color: var(--muted); font-size: 1.05rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+
+.credits li.group { background: rgba(12,122,118,0.09); border-bottom: 0; padding-top: 9px; padding-bottom: 9px; margin-top: 14px; }
+.credits li.group .role { color: var(--ink); }
+
+.credits li.names { display: flex; flex-wrap: wrap; gap: 4px 0; padding-top: 10px; padding-bottom: 12px; }
+.credits li.names a { font-family: var(--display); font-stretch: var(--stretch); font-weight: 700; font-size: calc(1.25rem * var(--ds)); line-height: 1.2; text-transform: uppercase; white-space: nowrap; }
+.credits li.names a:not(:last-child)::after { content: "·"; display: inline-block; margin: 0 0.55em; color: var(--muted); }
+
+/* About */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.about article { border-left: 6px solid var(--ink); padding-left: 20px; }
+.about article.co { border-color: var(--purple); }
+.about article.pr { border-color: var(--teal); }
+.about h3 { margin-bottom: 10px; }
+.about img { width: 132px; aspect-ratio: 1; object-fit: cover; object-position: center 22%; margin-bottom: 16px; }
+.about p { max-width: 34em; }
+.about p + p { margin-top: 0.8em; }
+
+/* Eras */
+.eras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: era; }
+.eras li { counter-increment: era; }
+.eras li::before {
+  content: counter(era, decimal-leading-zero);
+  font-family: var(--display); font-stretch: var(--stretch); font-weight: 900; font-size: calc(3.4rem * var(--ds)); line-height: 1; display: block; color: var(--line);
+}
+.eras li:last-child::before { color: var(--teal); }
+.eras strong { font-family: var(--display); font-stretch: var(--stretch); font-weight: 700; font-size: calc(1.6rem * var(--ds)); text-transform: uppercase; display: block; line-height: 1.1; margin: 4px 0 6px; }
+.eras p { color: var(--muted); font-size: 1.05rem; line-height: 1.4; max-width: 24em; }
+
+/* Elsewhere */
+.else { display: flex; flex-wrap: wrap; gap: 10px 32px; }
+.else a, .else span {
+  font-family: var(--display); font-stretch: var(--stretch); font-weight: 900; text-transform: uppercase;
+  font-size: calc(clamp(1.8rem, 4.4vw, 3rem) * var(--ds)); line-height: 1.05;
+}
+.else span { color: var(--muted); }
+.contact-note { margin-top: 24px; max-width: 34em; }
+
+footer { border-top: 2px solid var(--ink); padding: 20px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: 1rem; }
+
+@media (max-width: 760px) {
+  .now { grid-template-columns: 1fr 1fr; }
+  .cols, .about, .eras { grid-template-columns: 1fr; }
+  .thesis { grid-template-columns: 1fr; gap: 14px; }
+  .thesis .say { padding-left: 0; }
+  section { padding: 40px 0; }
+}
+@media (max-width: 420px) {
+  .now { grid-template-columns: 1fr; }
+  .credits li { grid-template-columns: 1fr; gap: 2px; }
+  .wrap { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
+<body>
+<div class="wrap">
 
-<body class="bg-white text-black">
+  <header class="top">
+    <a class="label" href="#top">Tim Boisvert</a>
+    <nav aria-label="Sections">
+      <a class="label" href="#work">Work</a>
+      <a class="label" href="#now">Now</a>
+      <a class="label" href="#about">About</a>
+      <a class="label" href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <section class="bg-[#000814] p-12">
-        <div class="flex flex-col md:flex-row items-center md:p-5 gap-10 max-w-5xl mx-auto">
-            <img src="images/tim.jpg" alt="Tim Boisvert" class="w-72 h-72 rounded-full object-cover shadow-lg">
-            <div class="w-full text-lg text-gray-100">
-                <p class="">
-                    I'm <span class="font-bold">Tim Boisvert</span>, a Chicago-based developer and
-                    tech leader.
-                </p>
-                <p class="mt-4">
-                    I've been at this for a while now, first as an engineer and later as a technical leader. Most
-                    recently
-                    I led large tech teams as the CTO of AirHelp, VP of Engineering at wefox, and VP of Engineering at
-                    Yahoo. Before that I cut my leadership teeth at AOL, Ashe Avenue, and Red Hat, while holding on to
-                    my
-                    engineering roots. Now I'm building CocoScout while also taking on freelance and contract work.
-                </p>
-                <p class="mt-4">
-                    I'm an advanced-level <b>Rails developer</b>, having built dozens of tools, sites, and
-                    services
-                    over the years.
-                    <b>I'm quick, communicative, and ready to help.</b>
-                </p>
-            </div>
-        </div>
+  <main id="top">
+    <div class="hero">
+      <h1><span class="a">Tim</span> <span class="b">Boisvert</span></h1>
+      <div class="pair">
+        <figure class="side suit">
+          <img src="photos/tim-suit-purple.jpg" alt="Tim Boisvert in a dark pinstripe suit jacket against a purple background" onerror="this.remove()">
+          <figcaption><span class="label">Executive · Investor · Producer</span></figcaption>
+        </figure>
+        <figure class="side sweat">
+          <img src="photos/tim-sweatshirt-teal.jpg" alt="Tim Boisvert in a faded salmon sweatshirt against a teal background" onerror="this.remove()">
+          <figcaption><span class="label">Founder · Creator</span></figcaption>
+        </figure>
+      </div>
+      <div class="thesis">
+        <p class="roles">Founder, executive, creator, investor, producer.</p>
+        <p class="say">I build companies and put on shows in Chicago. Right now the company is CocoScout, where I'm co-founder and CEO, after years leading engineering teams at AirHelp, wefox, and Yahoo. The shows are original live productions at Stars &amp; Garters Theater, plus independent films as an executive producer.</p>
+      </div>
+    </div>
+
+    <section id="now">
+      <div class="sec-head">
+        <h2>Now</h2>
+        <span class="label">December 2026</span>
+      </div>
+      <ul class="now">
+        <li><span class="label">Building</span><strong><a href="https://www.cocoscout.com/">CocoScout</a></strong><p class="tag">The platform for live entertainment production</p></li>
+        <li><span class="label">Co-owning</span><strong><a href="https://www.starsandgarterstheater.com/">Stars &amp; Garters Theater</a></strong><p class="tag">Chicago's classic entertainment venue</p></li>
+        <li><span class="label">Investing in</span><strong><a href="https://www.reelcapitalentertainment.com/">Reel Capital Entertainment</a></strong><p class="tag">Investing in the business of entertainment</p></li>
+      </ul>
     </section>
 
-    <section class="bg-white">
-        <div class="px-5 py-7 pt-8 flex flex-wrap gap-8 items-center justify-between max-w-5xl mx-auto">
-            <img src="images/logos/yahoo.svg" alt="Yahoo" class="h-10 w-auto transition" />
-            <img src="images/logos/aol.svg" alt="AOL" class="h-8 w-auto transition mb-1" />
-            <img src="images/logos/airhelp.svg" alt="AirHelp" class="h-9 w-auto transition mt-1" />
-            <img src="images/logos/wefox.svg" alt="wefox" class="h-7 w-auto transition mb-1" />
-            <img src="images/logos/redhat.svg" alt="Red Hat" class="h-12 w-auto transition" />
-            <img src="images/logos/asheavenue.svg" alt="Ashe Avenue" class="h-10 w-auto transition" />
+    <section id="work">
+      <div class="sec-head">
+        <h2>Selected work</h2>
+      </div>
+      <div class="cols">
+        <div class="col co">
+          <h3>Technical</h3>
+          <ul class="credits">
+            <li><span class="what"><a href="https://www.cocoscout.com/">CocoScout</a></span><span class="role">Co-founder and CEO</span></li>
+            <li><span class="what"><a href="https://www.airhelp.com/en/">AirHelp</a></span><span class="role">CTO</span></li>
+            <li><span class="what"><a href="https://www.wefox.com/">wefox</a></span><span class="role">VP of Engineering</span></li>
+            <li><span class="what"><a href="https://www.yahoo.com/">Yahoo</a></span><span class="role">VP of Engineering</span></li>
+            <li><span class="what"><a href="https://www.aol.com/">AOL</a> · <a href="http://www.asheavenue.com/">Ashe Avenue</a> · <a href="https://www.redhat.com/en">Red Hat</a></span><span class="role">Engineering Leadership</span></li>
+          </ul>
         </div>
-
+        <div class="col pr">
+          <h3>Theater and Film</h3>
+          <ul class="credits">
+            <li><span class="what"><a href="https://www.starsandgarterstheater.com/">Stars &amp; Garters Theater</a></span><span class="role">Co-owner</span></li>
+            <li><span class="what"><a href="https://www.cocorunseverything.com/">Coco Runs Everything</a></span><span class="role">Co-owner and Principal</span></li>
+            <li><span class="what"><a href="https://www.reelcapitalentertainment.com/">Reel Capital Entertainment</a></span><span class="role">Investor</span></li>
+            <li class="group"><span class="label">Live shows</span><span class="role">Co-creator and Producer</span></li>
+            <li class="names">
+              <a href="https://www.starsandgarterstheater.com/show/laugh-along-live/">Laugh-Along, Live!</a>
+              <a href="https://www.starsandgarterstheater.com/show/comedy-pageant/">Comedy Pageant</a>
+              <a href="https://www.starsandgarterstheater.com/show/masterminds/">M.A.S.T.E.R.M.I.N.D.S.</a>
+              <a href="https://www.starsandgarterstheater.com/show/mystery-machine/">Mystery Machine</a>
+              <a href="https://www.starsandgarterstheater.com/show/mystery-machine-bloody-bodies/">Mystery Machine: Bloody Bodies</a>
+              <a href="https://www.starsandgarterstheater.com/show/kevin/">KEVIN!!!</a>
+              <a href="https://www.starsandgarterstheater.com/show/the-gap/">The Gap</a>
+            </li>
+            <li class="group"><span class="label">Films</span><span class="role">Executive Producer</span></li>
+            <li class="names">
+              <a href="https://www.imdb.com/title/tt45115560/">Replacer</a>
+              <a href="https://www.imdb.com/title/tt19719876/">A Body in the Woods</a>
+              <a href="https://www.imdb.com/title/tt50485073/">Get Off Your Phone</a>
+              <a href="https://www.isabelledeluce.com/tandis-que-lui">Tandis Que Lui</a>
+            </li>
+            <li><span class="what"><a href="https://www.imdb.com/name/nm1664074/">All film credits</a></span><span class="role">On IMDb</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section class="bg-[#001D3D] p-10">
-
-        <div class=" max-w-5xl mx-auto">
-            <h2 class="text-2xl text-white font-semibold mb-6">Some of this year's work:</h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <a href="https://cocoscout.com" target="_blank"
-                    class="group flex flex-col h-full rounded-lg overflow-hidden shadow hover:shadow-lg transition">
-                    <img src="images/screenshots/www.cocoscout.com.png" alt="CocoScout Screenshot"
-                        class="w-full h-48 object-cover group-hover:scale-105 transition">
-                    <div class="flex flex-col flex-1 p-4 bg-white">
-                        <h3 class="text-xl font-semibold mb-2">CocoScout</h3>
-                        <p class="flex-1">Currently building the world's premier tool for entertainment production
-                            management</p>
-                    </div>
-                </a>
-
-                <a href="https://starsandgartersclub.com" target="_blank"
-                    class="group flex flex-col h-full rounded-lg overflow-hidden shadow hover:shadow-lg transition">
-                    <img src="images/screenshots/www.starsandgartersclub.com.png" alt="Stars & Garters Screenshot"
-                        class="w-full h-48 object-cover group-hover:scale-105 transition">
-                    <div class="flex flex-col flex-1 p-4 bg-white">
-                        <h3 class="text-xl font-semibold mb-2">Stars &amp; Garters</h3>
-                        <p class="flex-1">The home of Chicago's finest comedy, magic, drag and burlesque entertainment
-                        </p>
-                    </div>
-                </a>
-
-                <a href="https://cocorunseverything.com" target="_blank"
-                    class="group flex flex-col h-full rounded-lg overflow-hidden shadow hover:shadow-lg transition">
-                    <img src="images/screenshots/www.cocorunseverything.com.png" alt="Coco Runs Everything Screenshot"
-                        class="w-full h-48 object-cover group-hover:scale-105 transition">
-                    <div class="flex flex-col flex-1 p-4 bg-white">
-                        <h3 class="text-xl font-semibold mb-2">Coco Runs Everything</h3>
-                        <p class="flex-1">Chicago-based comedy production and technology company</p>
-                    </div>
-                </a>
-
-                <a href="https://laughalonglive.com" target="_blank"
-                    class="group flex flex-col h-full rounded-lg overflow-hidden shadow hover:shadow-lg transition">
-                    <img src="images/screenshots/www.laughalonglive.com.png" alt="Laugh-Along, Live! Screenshot"
-                        class="w-full h-48 object-cover group-hover:scale-105 transition">
-                    <div class="flex flex-col flex-1 p-4 bg-white">
-                        <h3 class="text-xl font-semibold mb-2">Laugh-Along, Live!</h3>
-                        <p class="flex-1">Watch Midnight Movies with Chicago's Funniest Comedians!</p>
-                    </div>
-                </a>
-                <a href="https://bubbacherry.com" target="_blank"
-                    class="group flex flex-col h-full rounded-lg overflow-hidden shadow hover:shadow-lg transition">
-                    <img src="images/screenshots/www.bubbacherry.com.png" alt="Bubba Cherry Screenshot"
-                        class="w-full h-48 object-cover group-hover:scale-105 transition">
-                    <div class="flex flex-col flex-1 p-4 bg-white">
-                        <h3 class="text-xl font-semibold mb-2">Bubba Cherry</h3>
-                        <p class="flex-1">An offline humor magazine</p>
-                    </div>
-                </a>
-                <a href="https://comedypageant.com" target="_blank"
-                    class="group flex flex-col h-full rounded-lg overflow-hidden shadow hover:shadow-lg transition">
-                    <img src="images/screenshots/www.comedypageant.com.png" alt="Comedy Pageant Screenshot"
-                        class="w-full h-48 object-cover group-hover:scale-105 transition">
-                    <div class="flex flex-col flex-1 p-4 bg-white">
-                        <h3 class="text-xl font-semibold mb-2">Comedy Pageant</h3>
-                        <p class="flex-1">Watch comedians compete in a short-form improv showdown that's also a beauty
-                            pageant!</p>
-                    </div>
-                </a>
-            </div>
-
-        </div>
-
-
+    <section id="about">
+      <div class="sec-head">
+        <h2>Both sides</h2>
+        <span class="label">One person</span>
+      </div>
+      <div class="about">
+        <article class="co">
+          <img src="photos/tim-suit-bw.jpg" alt="" onerror="this.remove()">
+          <h3 class="label">Engineering</h3>
+          <p>I've been at this for a while now, first as an engineer and later as a technical leader. Most recently I led large tech teams as the CTO of AirHelp, VP of Engineering at wefox, and VP of Engineering at Yahoo. Before that I cut my leadership teeth at AOL, Ashe Avenue, and Red Hat, while holding on to my engineering roots.</p>
+          <p>Now I'm building <a href="https://www.cocoscout.com/">CocoScout</a> as co-founder and CEO while also taking on freelance and contract work. I'm an advanced-level Rails developer, having built dozens of tools, sites, and services over the years. I'm quick, communicative, and ready to help.</p>
+        </article>
+        <article class="pr">
+          <img src="photos/tim-sweatshirt-bw.jpg" alt="" onerror="this.remove()">
+          <h3 class="label">Film and live entertainment</h3>
+          <p>I'm also a film and live-entertainment producer in Chicago. I'm a co-owner of <a href="https://www.starsandgarterstheater.com/">Stars &amp; Garters Theater</a>, co-owner and principal of <a href="https://www.cocorunseverything.com/">Coco Runs Everything</a>, and an investor in <a href="https://www.reelcapitalentertainment.com/">Reel Capital Entertainment</a>. On stage I co-create and produce live shows, including <em>Laugh-Along, Live!</em>, <em>Comedy Pageant</em>, and <em>Mystery Machine</em>.</p>
+          <p>In film I'm an executive producer, with credits including <em>Replacer</em>, <em>A Body in the Woods</em>, <em>Get Off Your Phone</em>, and <em>Tandis Que Lui</em>. The full list is on <a href="https://www.imdb.com/name/nm1664074/">IMDb</a>.</p>
+        </article>
+      </div>
     </section>
 
-    <section class="bg-[#003566] p-10">
-        <div
-            class="max-w-5xl mx-auto text-xl flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-6 md:gap-0">
-            <h1 class="text-white text-center md:text-left mr-4">
-                Want to build something quickly? Get in touch!
-            </h1>
-            <div class="w-full md:w-auto flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-4">
-                <a href="mailto:boisvert@gmail.com"
-                    class="inline-flex items-center font-bold px-4 py-2 rounded bg-black text-white hover:bg-white hover:text-black transition w-full sm:w-auto text-center">
-                    Email
-                </a>
-                <a href="https://www.linkedin.com/in/timboisvert/" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center font-bold px-4 py-2 rounded bg-[#0072b1] text-white hover:bg-white hover:text-[#0072b1] transition w-full sm:w-auto text-center">
-                    <span class="[&>svg]:h-6 [&>svg]:w-6 mr-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 448 512">
-                            <path
-                                d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" />
-                        </svg>
-                    </span>
-                    LinkedIn
-                </a>
-                <a href="https://www.instagram.com/timboisvert/" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center font-bold bg-[#C13584] text-white px-4 py-2 rounded hover:bg-white hover:text-[#C13584] transition w-full sm:w-auto text-center">
-                    <span class="[&>svg]:h-6 [&>svg]:w-6 mr-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 448 512">
-                            <path
-                                d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
-                        </svg>
-                    </span>
-                    Instagram
-                </a>
-            </div>
-        </div>
+    <section id="contact">
+      <div class="sec-head">
+        <h2>Elsewhere</h2>
+        <span class="label">Same Tim everywhere</span>
+      </div>
+      <div class="else">
+        <a rel="me" href="https://www.imdb.com/name/nm1664074/">IMDb</a>
+        <a rel="me" href="https://www.instagram.com/timboisvert/">Instagram</a>
+        <a href="https://www.cocoscout.com/">CocoScout</a>
+        <a rel="me" href="https://www.linkedin.com/in/timboisvert">LinkedIn</a>
+        <a href="https://www.starsandgarterstheater.com/">Stars &amp; Garters</a>
+        <a href="https://www.cocorunseverything.com/">Coco Runs Everything</a>
+        <a href="https://www.reelcapitalentertainment.com/">Reel Capital Entertainment</a>
+      </div>
+      <p class="contact-note">For engineering contracts, productions, or CocoScout, email me at <a href="mailto:boisvert@gmail.com">boisvert@gmail.com</a>.</p>
     </section>
+  </main>
+
+  <footer>
+    <span>Tim Boisvert · Chicago, IL</span>
+    <span>Founder, executive, creator, investor, producer</span>
+  </footer>
+
+</div>
 </body>
-
-
-
 </html>
